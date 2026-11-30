@@ -144,9 +144,9 @@ await writeFile(
   new URL("../dist/robots.txt", import.meta.url),
   `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`,
 );
-const lastmod = lastModified.slice(0, 10);
+// Only published notes have a verified page-level modification date.
 const sitemapEntry = (location, priority) =>
-  `  <url><loc>${origin}${location}</loc><lastmod>${lastmod}</lastmod><priority>${priority}</priority></url>`;
+  `  <url><loc>${origin}${location}</loc><priority>${priority}</priority></url>`;
 await writeFile(
   new URL("../dist/sitemap.xml", import.meta.url),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[

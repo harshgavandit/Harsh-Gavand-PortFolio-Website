@@ -35,6 +35,12 @@ test("deployment ignores private root reports while retaining the sanitized publ
   assert.deepEqual(ignored, paths.slice(0, 3));
 });
 
+test("public evidence JSON can be fetched without being indexed", () => {
+  const config = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
+  assert.deepEqual(config.headers.find((rule) => rule.source === "/evidence/:file(banking-harness|source-hashes).json")?.headers,
+    [{ key: "X-Robots-Tag", value: "noindex" }]);
+});
+
 async function fixture(t, overrides = {}) {
   const events = [];
   const config = {

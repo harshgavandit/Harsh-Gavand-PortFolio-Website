@@ -48,6 +48,7 @@ const pages = (await htmlFiles(dist)).filter(
 const titles = new Map();
 const descriptions = new Map();
 const indexable = new Set();
+const navigation = new Map();
 for (const file of pages) {
   const name = "/" + relative(dist, file).replace(/\\/g, "/");
   const html = await readFile(file, "utf8");
@@ -91,6 +92,8 @@ for (const file of pages) {
   if (canonical !== expected)
     fail(name, `canonical ${canonical} should be ${expected}`);
   indexable.add(expected);
+  const outgoing = new Set();
+  navigation.set(expected, outgoing);
   for (const property of ["og:url", "og:title", "og:description", "og:image"])
     if (!new RegExp(`property="${property}"`).test(head))
       fail(name, `missing ${property}`);
@@ -127,6 +130,10 @@ for (const file of pages) {
   }
   // Internal links must resolve to built files and use canonical paths.
   for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
+    if (URL.canParse(decode(href), expected)) {
+      const link = new URL(decode(href), expected);
+      if (link.origin === origin) outgoing.add(link.origin + link.pathname);
+    }
     if (
       !href.startsWith("/") ||
       href.startsWith("//") ||
@@ -163,8 +170,14 @@ if (await exists(join(dist, "llms.txt"))) {
     if (new URL(url).pathname.startsWith("/work/") && !projectUrls.has(url))
       fail("llms.txt", `missing case study: ${url}`);
 }
-for (const url of indexable)
+const reachable = new Set([origin + "/"]);
+for (const url of reachable)
+  for (const target of navigation.get(url) ?? [])
+    if (indexable.has(target)) reachable.add(target);
+for (const url of indexable) {
   if (!listed.has(url)) fail("sitemap.xml", `missing ${url}`);
+  if (!reachable.has(url)) fail(url, "no HTML navigation path from the homepage");
+}
 for (const url of listed)
   if (!indexable.has(url)) fail("sitemap.xml", `lists non-page ${url}`);
 const robots = await readFile(join(dist, "robots.txt"), "utf8");

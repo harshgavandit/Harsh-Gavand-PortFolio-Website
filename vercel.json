@@ -54,6 +54,10 @@
       ]
     },
     {
+      "source": "/evidence/:file(banking-harness|source-hashes).json",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
       "source": "/portrait/:path*",
       "headers": [
         {
