@@ -399,6 +399,17 @@
       "collection": "Simple Icons"
     },
     {
+      "id": "railway",
+      "labels": [
+        "Railway"
+      ],
+      "title": "Railway",
+      "slug": "railway",
+      "hex": "0B0D0E",
+      "source": "https://railway.app",
+      "collection": "Simple Icons"
+    },
+    {
       "id": "react",
       "labels": [
         "React"
@@ -438,6 +449,17 @@
       "slug": "scikitlearn",
       "hex": "F7931E",
       "source": "https://github.com/scikit-learn/scikit-learn/blob/c5ef2e985c13119001aa697e446ebb3dbcb326e5/doc/logos/scikit-learn-logo.svg",
+      "collection": "Simple Icons"
+    },
+    {
+      "id": "render",
+      "labels": [
+        "Render"
+      ],
+      "title": "Render",
+      "slug": "render",
+      "hex": "000000",
+      "source": "https://render.com",
       "collection": "Simple Icons"
     },
     {
@@ -498,6 +520,18 @@
       "hex": "3178C6",
       "source": "https://www.typescriptlang.org/branding",
       "guidelines": "https://www.typescriptlang.org/branding",
+      "collection": "Simple Icons"
+    },
+    {
+      "id": "vercel",
+      "labels": [
+        "Vercel"
+      ],
+      "title": "Vercel",
+      "slug": "vercel",
+      "hex": "000000",
+      "source": "https://vercel.com/geist/brands",
+      "guidelines": "https://vercel.com/geist/brands",
       "collection": "Simple Icons"
     },
     {
