@@ -156,6 +156,13 @@ for (const file of ["llms.txt", "llms-full.txt"])
 const listed = new Set(
   [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]),
 );
+const { redirects = [] } = JSON.parse(
+  await readFile(new URL("../vercel.json", import.meta.url), "utf8"),
+);
+for (const { source } of redirects) {
+  if (listed.has(origin + source))
+    fail("sitemap.xml", `lists a configured redirect source: ${source}`);
+}
 if (await exists(join(dist, "llms.txt"))) {
   const profile = await readFile(join(dist, "llms.txt"), "utf8");
   const projectUrls = new Set(

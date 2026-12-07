@@ -494,6 +494,18 @@ test("deployment config bundles the API and data, enables cancellation and uses 
   );
 });
 
+test("both legacy LendFlow URLs redirect permanently to the canonical case study", () => {
+  const config = JSON.parse(
+    readFileSync(new URL("../vercel.json", import.meta.url), "utf8"),
+  );
+  for (const source of ["/work/lendflow", "/work/lendflow/"]) {
+    assert.deepEqual(
+      config.redirects.find((redirect) => redirect.source === source),
+      { source, destination: "/work/banking-saas/", permanent: true },
+    );
+  }
+});
+
 test("client cancellation aborts generation, retains uncertain usage and releases admission", async (t) => {
   const started = Promise.withResolvers();
   const released = Promise.withResolvers();

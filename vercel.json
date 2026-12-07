@@ -17,7 +17,8 @@
   ],
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/work/lendflow", "destination": "/work/banking-saas/", "permanent": true }
+    { "source": "/work/lendflow", "destination": "/work/banking-saas/", "permanent": true },
+    { "source": "/work/lendflow/", "destination": "/work/banking-saas/", "permanent": true }
   ],
   "headers": [
     {
