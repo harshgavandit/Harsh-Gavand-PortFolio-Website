@@ -19,10 +19,6 @@ export function Experience() {
     >
       <div className="section-intro">
         <h2 className="section-title">Experience &amp; Impact</h2>
-        <p className="section-lede">
-          Production roles across full-stack delivery, backend APIs and
-          AI-assisted business workflows.
-        </p>
       </div>
       <div className="timeline">
         <div className="timeline-rail" aria-hidden="true">
