@@ -113,10 +113,6 @@ export function FeaturedWork() {
         <h2 className="section-title" id="projects-title">
           Selected work
         </h2>
-        <p className="section-lede">
-          Six projects I designed, built and shipped, each with the live site,
-          source code and, where available, a detailed case study.
-        </p>
       </div>
       <ol className="featured-grid">
         {featuredProjects.map((item) => (
