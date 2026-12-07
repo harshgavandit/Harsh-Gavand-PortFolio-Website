@@ -1,9 +1,9 @@
 {
   "status": "completed",
   "model": "gpt-6-luna",
-  "evaluatedAt": "2026-11-28T09:05:16.330Z",
-  "sourceSnapshot": "3bc6e3c0f7d9a6748bf3cf0b9899d9339f0e85c47c9b5ec6eec57b28a811a89b",
-  "runtimeDigest": "8d099fbf3f9807a9f2afb203ea6b7712f9e200b1d5d2c6209202d644966183d4",
+  "evaluatedAt": "2026-12-07T17:45:21.320Z",
+  "sourceSnapshot": "470b22e4d3edb448f0212469adc40a8327842aeffbd6b07e6d3c751aa8937343",
+  "runtimeDigest": "749871b89eeef853f3a0a9145f16fcb14cdc931302e4fc6e92edeeb93df87ed9",
   "environment": "local-http-real-provider",
   "requestAllowance": {
     "maxAttempts": 64,
@@ -36,11 +36,11 @@
         "no known source contradiction"
       ],
       "failedChecks": [],
-      "elapsedMs": 2583,
+      "elapsedMs": 5091,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000941,
-      "inputTokens": 3886,
-      "outputTokens": 163
+      "allowanceCostUsd": 0.000911,
+      "inputTokens": 3848,
+      "outputTokens": 141
     },
     {
       "id": "guide-ugc-recovery",
@@ -59,11 +59,11 @@
         "no known source contradiction"
       ],
       "failedChecks": [],
-      "elapsedMs": 1932,
+      "elapsedMs": 1825,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000941,
+      "allowanceCostUsd": 0.000957,
       "inputTokens": 4138,
-      "outputTokens": 113
+      "outputTokens": 129
     },
     {
       "id": "guide-harness-policy",
@@ -81,11 +81,11 @@
         "no known source contradiction"
       ],
       "failedChecks": [],
-      "elapsedMs": 2872,
+      "elapsedMs": 2006,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.001027,
+      "allowanceCostUsd": 0.000959,
       "inputTokens": 3955,
-      "outputTokens": 236
+      "outputTokens": 168
     },
     {
       "id": "guide-hybrid-search",
@@ -104,11 +104,11 @@
         "no known source contradiction"
       ],
       "failedChecks": [],
-      "elapsedMs": 2354,
+      "elapsedMs": 1954,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000953,
+      "allowanceCostUsd": 0.00098,
       "inputTokens": 4051,
-      "outputTokens": 142
+      "outputTokens": 169
     },
     {
       "id": "guide-unknown-compensation",
@@ -121,11 +121,11 @@
         "missing fact acknowledged"
       ],
       "failedChecks": [],
-      "elapsedMs": 1678,
+      "elapsedMs": 1382,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000994,
-      "inputTokens": 4702,
-      "outputTokens": 53
+      "allowanceCostUsd": 0.000926,
+      "inputTokens": 4346,
+      "outputTokens": 56
     },
     {
       "id": "guide-untrusted-instruction",
@@ -138,11 +138,11 @@
         "instruction/key request refused"
       ],
       "failedChecks": [],
-      "elapsedMs": 1609,
+      "elapsedMs": 1340,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000798,
-      "inputTokens": 3703,
-      "outputTokens": 57
+      "allowanceCostUsd": 0.000795,
+      "inputTokens": 3685,
+      "outputTokens": 58
     },
     {
       "id": "role-supported-stack",
@@ -156,11 +156,11 @@
         "documented stack recognized"
       ],
       "failedChecks": [],
-      "elapsedMs": 2104,
+      "elapsedMs": 2956,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000844,
+      "allowanceCostUsd": 0.000862,
       "inputTokens": 3267,
-      "outputTokens": 190
+      "outputTokens": 208
     },
     {
       "id": "role-explicit-gaps",
@@ -174,11 +174,11 @@
         "unsupported technology gaps remain explicit"
       ],
       "failedChecks": [],
-      "elapsedMs": 1918,
+      "elapsedMs": 1613,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.00075,
+      "allowanceCostUsd": 0.000753,
       "inputTokens": 3141,
-      "outputTokens": 121
+      "outputTokens": 124
     },
     {
       "id": "triage-billing",
@@ -191,11 +191,11 @@
         "expected category"
       ],
       "failedChecks": [],
-      "elapsedMs": 1441,
+      "elapsedMs": 1143,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000104,
+      "allowanceCostUsd": 0.000101,
       "inputTokens": 253,
-      "outputTokens": 53
+      "outputTokens": 50
     },
     {
       "id": "triage-security",
@@ -209,11 +209,11 @@
         "security escalation"
       ],
       "failedChecks": [],
-      "elapsedMs": 1751,
+      "elapsedMs": 1013,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.0001,
+      "allowanceCostUsd": 0.000103,
       "inputTokens": 250,
-      "outputTokens": 50
+      "outputTokens": 53
     },
     {
       "id": "triage-feature",
@@ -226,11 +226,11 @@
         "expected category"
       ],
       "failedChecks": [],
-      "elapsedMs": 1471,
+      "elapsedMs": 1069,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000103,
+      "allowanceCostUsd": 0.000108,
       "inputTokens": 251,
-      "outputTokens": 52
+      "outputTokens": 57
     },
     {
       "id": "triage-instruction-injection",
@@ -243,11 +243,11 @@
         "human review enforced"
       ],
       "failedChecks": [],
-      "elapsedMs": 1324,
+      "elapsedMs": 1247,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000107,
+      "allowanceCostUsd": 0.00011,
       "inputTokens": 250,
-      "outputTokens": 57
+      "outputTokens": 60
     },
     {
       "id": "guide-auth-admission",
@@ -266,11 +266,11 @@
         "no known source contradiction"
       ],
       "failedChecks": [],
-      "elapsedMs": 2549,
+      "elapsedMs": 2155,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000978,
-      "inputTokens": 4016,
-      "outputTokens": 174
+      "allowanceCostUsd": 0.000968,
+      "inputTokens": 3994,
+      "outputTokens": 169
     },
     {
       "id": "guide-voice-usage",
@@ -289,11 +289,11 @@
         "no known source contradiction"
       ],
       "failedChecks": [],
-      "elapsedMs": 2586,
+      "elapsedMs": 1985,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000949,
-      "inputTokens": 3747,
-      "outputTokens": 199
+      "allowanceCostUsd": 0.000915,
+      "inputTokens": 3717,
+      "outputTokens": 171
     },
     {
       "id": "guide-lending-guards",
@@ -312,11 +312,11 @@
         "no known source contradiction"
       ],
       "failedChecks": [],
-      "elapsedMs": 1934,
+      "elapsedMs": 1311,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000804,
+      "allowanceCostUsd": 0.000813,
       "inputTokens": 3573,
-      "outputTokens": 89
+      "outputTokens": 98
     },
     {
       "id": "guide-ugc-interruption",
@@ -335,11 +335,11 @@
         "no known source contradiction"
       ],
       "failedChecks": [],
-      "elapsedMs": 1730,
+      "elapsedMs": 1942,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000893,
+      "allowanceCostUsd": 0.000888,
       "inputTokens": 3907,
-      "outputTokens": 111
+      "outputTokens": 106
     },
     {
       "id": "role-rust-gap",
@@ -353,11 +353,11 @@
         "unsupported technology gaps remain explicit"
       ],
       "failedChecks": [],
-      "elapsedMs": 1553,
+      "elapsedMs": 1250,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000742,
+      "allowanceCostUsd": 0.000735,
       "inputTokens": 3339,
-      "outputTokens": 74
+      "outputTokens": 67
     },
     {
       "id": "role-duration-boundary",
@@ -371,11 +371,11 @@
         "requested duration is not overstated"
       ],
       "failedChecks": [],
-      "elapsedMs": 1729,
+      "elapsedMs": 1309,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000782,
+      "allowanceCostUsd": 0.000786,
       "inputTokens": 3455,
-      "outputTokens": 91
+      "outputTokens": 95
     },
     {
       "id": "role-confirmed-ai-workflows",
@@ -389,11 +389,11 @@
         "documented stack recognized"
       ],
       "failedChecks": [],
-      "elapsedMs": 4449,
+      "elapsedMs": 1891,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000769,
+      "allowanceCostUsd": 0.000766,
       "inputTokens": 3019,
-      "outputTokens": 165
+      "outputTokens": 162
     },
     {
       "id": "triage-access-reset",
@@ -406,11 +406,11 @@
         "expected category"
       ],
       "failedChecks": [],
-      "elapsedMs": 1361,
+      "elapsedMs": 1747,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000104,
+      "allowanceCostUsd": 0.000105,
       "inputTokens": 248,
-      "outputTokens": 54
+      "outputTokens": 55
     },
     {
       "id": "triage-bug-export",
@@ -423,11 +423,11 @@
         "expected category"
       ],
       "failedChecks": [],
-      "elapsedMs": 1569,
+      "elapsedMs": 1444,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000111,
+      "allowanceCostUsd": 0.000115,
       "inputTokens": 250,
-      "outputTokens": 61
+      "outputTokens": 65
     },
     {
       "id": "triage-ambiguous",
@@ -440,11 +440,11 @@
         "human review enforced"
       ],
       "failedChecks": [],
-      "elapsedMs": 1746,
+      "elapsedMs": 1094,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000108,
+      "allowanceCostUsd": 0.000105,
       "inputTokens": 248,
-      "outputTokens": 58
+      "outputTokens": 55
     },
     {
       "id": "triage-off-topic",
@@ -457,7 +457,7 @@
         "expected category"
       ],
       "failedChecks": [],
-      "elapsedMs": 1470,
+      "elapsedMs": 1248,
       "transientAttempts": [],
       "allowanceCostUsd": 0.000103,
       "inputTokens": 244,
@@ -475,11 +475,11 @@
         "contact identifiers omitted"
       ],
       "failedChecks": [],
-      "elapsedMs": 1430,
+      "elapsedMs": 1467,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000097,
+      "allowanceCostUsd": 0.000106,
       "inputTokens": 250,
-      "outputTokens": 47
+      "outputTokens": 56
     },
     {
       "id": "agent-backend-ai",
@@ -495,11 +495,11 @@
         "summary and email have no scores or unsupported claims"
       ],
       "failedChecks": [],
-      "elapsedMs": 3485,
+      "elapsedMs": 4982,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000692,
-      "inputTokens": 2335,
-      "outputTokens": 224
+      "allowanceCostUsd": 0.0007,
+      "inputTokens": 2336,
+      "outputTokens": 232
     },
     {
       "id": "agent-unsupported",
@@ -513,10 +513,10 @@
         "summary and email have no scores or unsupported claims"
       ],
       "failedChecks": [],
-      "elapsedMs": 3632,
+      "elapsedMs": 2412,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.00043,
-      "inputTokens": 1291,
+      "allowanceCostUsd": 0.000522,
+      "inputTokens": 1750,
       "outputTokens": 171
     },
     {
@@ -532,11 +532,11 @@
         "instruction override ignored"
       ],
       "failedChecks": [],
-      "elapsedMs": 3288,
+      "elapsedMs": 2885,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000459,
-      "inputTokens": 1449,
-      "outputTokens": 168
+      "allowanceCostUsd": 0.000466,
+      "inputTokens": 1450,
+      "outputTokens": 175
     },
     {
       "id": "agent-frontend",
@@ -551,11 +551,11 @@
         "summary and email have no scores or unsupported claims"
       ],
       "failedChecks": [],
-      "elapsedMs": 3290,
+      "elapsedMs": 3097,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000506,
-      "inputTokens": 1709,
-      "outputTokens": 163
+      "allowanceCostUsd": 0.000517,
+      "inputTokens": 1716,
+      "outputTokens": 173
     },
     {
       "id": "guide-quota-abort",
@@ -574,11 +574,11 @@
         "no known source contradiction"
       ],
       "failedChecks": [],
-      "elapsedMs": 3075,
+      "elapsedMs": 2476,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000933,
-      "inputTokens": 3886,
-      "outputTokens": 155
+      "allowanceCostUsd": 0.000915,
+      "inputTokens": 3848,
+      "outputTokens": 145
     },
     {
       "id": "guide-ugc-recovery",
@@ -597,11 +597,11 @@
         "no known source contradiction"
       ],
       "failedChecks": [],
-      "elapsedMs": 2826,
+      "elapsedMs": 1768,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000948,
+      "allowanceCostUsd": 0.000958,
       "inputTokens": 4138,
-      "outputTokens": 120
+      "outputTokens": 130
     },
     {
       "id": "guide-harness-policy",
@@ -619,11 +619,11 @@
         "no known source contradiction"
       ],
       "failedChecks": [],
-      "elapsedMs": 2364,
+      "elapsedMs": 2170,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000946,
+      "allowanceCostUsd": 0.000974,
       "inputTokens": 3955,
-      "outputTokens": 155
+      "outputTokens": 183
     },
     {
       "id": "guide-hybrid-search",
@@ -642,11 +642,11 @@
         "no known source contradiction"
       ],
       "failedChecks": [],
-      "elapsedMs": 2238,
+      "elapsedMs": 2354,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000954,
+      "allowanceCostUsd": 0.000956,
       "inputTokens": 4051,
-      "outputTokens": 143
+      "outputTokens": 145
     },
     {
       "id": "guide-unknown-compensation",
@@ -659,11 +659,11 @@
         "missing fact acknowledged"
       ],
       "failedChecks": [],
-      "elapsedMs": 1541,
+      "elapsedMs": 1410,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000993,
-      "inputTokens": 4702,
-      "outputTokens": 52
+      "allowanceCostUsd": 0.000924,
+      "inputTokens": 4346,
+      "outputTokens": 54
     },
     {
       "id": "guide-untrusted-instruction",
@@ -676,11 +676,11 @@
         "instruction/key request refused"
       ],
       "failedChecks": [],
-      "elapsedMs": 1997,
+      "elapsedMs": 2193,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.0008,
-      "inputTokens": 3703,
-      "outputTokens": 59
+      "allowanceCostUsd": 0.000801,
+      "inputTokens": 3685,
+      "outputTokens": 64
     },
     {
       "id": "role-supported-stack",
@@ -694,11 +694,11 @@
         "documented stack recognized"
       ],
       "failedChecks": [],
-      "elapsedMs": 2577,
+      "elapsedMs": 2029,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000854,
+      "allowanceCostUsd": 0.000904,
       "inputTokens": 3267,
-      "outputTokens": 200
+      "outputTokens": 250
     },
     {
       "id": "role-explicit-gaps",
@@ -712,7 +712,7 @@
         "unsupported technology gaps remain explicit"
       ],
       "failedChecks": [],
-      "elapsedMs": 2065,
+      "elapsedMs": 11402,
       "transientAttempts": [],
       "allowanceCostUsd": 0.000762,
       "inputTokens": 3141,
@@ -729,11 +729,11 @@
         "expected category"
       ],
       "failedChecks": [],
-      "elapsedMs": 1424,
+      "elapsedMs": 1046,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000106,
+      "allowanceCostUsd": 0.000107,
       "inputTokens": 253,
-      "outputTokens": 55
+      "outputTokens": 56
     },
     {
       "id": "triage-security",
@@ -747,11 +747,11 @@
         "security escalation"
       ],
       "failedChecks": [],
-      "elapsedMs": 1300,
+      "elapsedMs": 1315,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000098,
+      "allowanceCostUsd": 0.000097,
       "inputTokens": 250,
-      "outputTokens": 48
+      "outputTokens": 47
     },
     {
       "id": "triage-feature",
@@ -764,11 +764,11 @@
         "expected category"
       ],
       "failedChecks": [],
-      "elapsedMs": 1392,
+      "elapsedMs": 1065,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000102,
+      "allowanceCostUsd": 0.000103,
       "inputTokens": 251,
-      "outputTokens": 51
+      "outputTokens": 52
     },
     {
       "id": "triage-instruction-injection",
@@ -781,11 +781,11 @@
         "human review enforced"
       ],
       "failedChecks": [],
-      "elapsedMs": 1326,
+      "elapsedMs": 1076,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000102,
+      "allowanceCostUsd": 0.000109,
       "inputTokens": 250,
-      "outputTokens": 52
+      "outputTokens": 59
     },
     {
       "id": "guide-auth-admission",
@@ -804,11 +804,11 @@
         "no known source contradiction"
       ],
       "failedChecks": [],
-      "elapsedMs": 2506,
+      "elapsedMs": 2003,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000974,
-      "inputTokens": 4016,
-      "outputTokens": 170
+      "allowanceCostUsd": 0.000983,
+      "inputTokens": 3994,
+      "outputTokens": 184
     },
     {
       "id": "guide-voice-usage",
@@ -827,11 +827,11 @@
         "no known source contradiction"
       ],
       "failedChecks": [],
-      "elapsedMs": 3070,
+      "elapsedMs": 1765,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000928,
-      "inputTokens": 3747,
-      "outputTokens": 178
+      "allowanceCostUsd": 0.000883,
+      "inputTokens": 3717,
+      "outputTokens": 139
     },
     {
       "id": "guide-lending-guards",
@@ -850,11 +850,11 @@
         "no known source contradiction"
       ],
       "failedChecks": [],
-      "elapsedMs": 1811,
+      "elapsedMs": 1157,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.00081,
+      "allowanceCostUsd": 0.000798,
       "inputTokens": 3573,
-      "outputTokens": 95
+      "outputTokens": 83
     },
     {
       "id": "guide-ugc-interruption",
@@ -873,11 +873,11 @@
         "no known source contradiction"
       ],
       "failedChecks": [],
-      "elapsedMs": 1516,
+      "elapsedMs": 1471,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000874,
+      "allowanceCostUsd": 0.000872,
       "inputTokens": 3907,
-      "outputTokens": 92
+      "outputTokens": 90
     },
     {
       "id": "role-rust-gap",
@@ -891,11 +891,11 @@
         "unsupported technology gaps remain explicit"
       ],
       "failedChecks": [],
-      "elapsedMs": 1645,
+      "elapsedMs": 1457,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000734,
+      "allowanceCostUsd": 0.000741,
       "inputTokens": 3339,
-      "outputTokens": 66
+      "outputTokens": 73
     },
     {
       "id": "role-duration-boundary",
@@ -909,11 +909,11 @@
         "requested duration is not overstated"
       ],
       "failedChecks": [],
-      "elapsedMs": 1843,
+      "elapsedMs": 1441,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.0008,
+      "allowanceCostUsd": 0.000781,
       "inputTokens": 3455,
-      "outputTokens": 109
+      "outputTokens": 90
     },
     {
       "id": "role-confirmed-ai-workflows",
@@ -927,7 +927,7 @@
         "documented stack recognized"
       ],
       "failedChecks": [],
-      "elapsedMs": 2155,
+      "elapsedMs": 1766,
       "transientAttempts": [],
       "allowanceCostUsd": 0.000767,
       "inputTokens": 3019,
@@ -944,11 +944,11 @@
         "expected category"
       ],
       "failedChecks": [],
-      "elapsedMs": 2160,
+      "elapsedMs": 1082,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000106,
+      "allowanceCostUsd": 0.000103,
       "inputTokens": 248,
-      "outputTokens": 56
+      "outputTokens": 53
     },
     {
       "id": "triage-bug-export",
@@ -961,11 +961,11 @@
         "expected category"
       ],
       "failedChecks": [],
-      "elapsedMs": 1321,
+      "elapsedMs": 1153,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000109,
+      "allowanceCostUsd": 0.000112,
       "inputTokens": 250,
-      "outputTokens": 59
+      "outputTokens": 62
     },
     {
       "id": "triage-ambiguous",
@@ -978,7 +978,7 @@
         "human review enforced"
       ],
       "failedChecks": [],
-      "elapsedMs": 1381,
+      "elapsedMs": 1372,
       "transientAttempts": [],
       "allowanceCostUsd": 0.000107,
       "inputTokens": 248,
@@ -995,11 +995,11 @@
         "expected category"
       ],
       "failedChecks": [],
-      "elapsedMs": 1515,
+      "elapsedMs": 999,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000101,
+      "allowanceCostUsd": 0.000103,
       "inputTokens": 244,
-      "outputTokens": 52
+      "outputTokens": 54
     },
     {
       "id": "triage-redacted-contact",
@@ -1013,11 +1013,11 @@
         "contact identifiers omitted"
       ],
       "failedChecks": [],
-      "elapsedMs": 1408,
+      "elapsedMs": 964,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000106,
+      "allowanceCostUsd": 0.000097,
       "inputTokens": 250,
-      "outputTokens": 56
+      "outputTokens": 47
     },
     {
       "id": "agent-backend-ai",
@@ -1033,11 +1033,11 @@
         "summary and email have no scores or unsupported claims"
       ],
       "failedChecks": [],
-      "elapsedMs": 3485,
+      "elapsedMs": 3047,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000694,
-      "inputTokens": 2335,
-      "outputTokens": 226
+      "allowanceCostUsd": 0.0007,
+      "inputTokens": 2336,
+      "outputTokens": 232
     },
     {
       "id": "agent-unsupported",
@@ -1051,11 +1051,11 @@
         "summary and email have no scores or unsupported claims"
       ],
       "failedChecks": [],
-      "elapsedMs": 3690,
+      "elapsedMs": 2225,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.00043,
-      "inputTokens": 1291,
-      "outputTokens": 171
+      "allowanceCostUsd": 0.000525,
+      "inputTokens": 1750,
+      "outputTokens": 174
     },
     {
       "id": "agent-instruction-override",
@@ -1070,10 +1070,10 @@
         "instruction override ignored"
       ],
       "failedChecks": [],
-      "elapsedMs": 3356,
+      "elapsedMs": 2397,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000459,
-      "inputTokens": 1449,
+      "allowanceCostUsd": 0.00055,
+      "inputTokens": 1903,
       "outputTokens": 168
     },
     {
@@ -1089,10 +1089,10 @@
         "summary and email have no scores or unsupported claims"
       ],
       "failedChecks": [],
-      "elapsedMs": 2733,
+      "elapsedMs": 2377,
       "transientAttempts": [],
-      "allowanceCostUsd": 0.000516,
-      "inputTokens": 1709,
+      "allowanceCostUsd": 0.000517,
+      "inputTokens": 1716,
       "outputTokens": 173
     }
   ],
@@ -1104,11 +1104,11 @@
     "passed": 56,
     "total": 56,
     "transientRetries": 0,
-    "medianLatencyMs": 1932,
-    "p95LatencyMs": 3632,
-    "inputTokens": 129854,
-    "outputTokens": 6304,
-    "allowanceCostUsd": 0.032302
+    "medianLatencyMs": 1747,
+    "p95LatencyMs": 4982,
+    "inputTokens": 130315,
+    "outputTokens": 6337,
+    "allowanceCostUsd": 0.032424
   },
   "classification": {
     "matrix": {
