@@ -430,7 +430,7 @@ kbd {
   gap: 52px;
   align-items: center;
 }
-.hero h1 > span {
+.hero h1 > span:not(.nowrap) {
   color: var(--accent);
 }
 .hero-description {

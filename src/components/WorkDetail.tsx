@@ -21,7 +21,7 @@ export function WorkDetail() {
         <span className="eyebrow">404 / Case study not found</span>
         <h1>This project isn’t in the selected work.</h1>
         <a className="button button-primary" href="/#projects">
-          Explore selected work ↗
+          Explore selected work
         </a>
       </main>
     );

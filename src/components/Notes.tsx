@@ -68,7 +68,7 @@ export function NoteArticle() {
         <span className="eyebrow">404 / Note not found</span>
         <h1>This note isn’t published.</h1>
         <a className="button button-primary" href="/notes/">
-          All engineering notes ↗
+          All engineering notes
         </a>
       </main>
     );

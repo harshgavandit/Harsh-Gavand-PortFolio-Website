@@ -14,7 +14,7 @@ function supportsWebGL() {
 }
 
 // The interactive scene is a separate chunk (three.js + React Three Fiber).
-// It only loads on tablet/desktop screens with WebGL, when the visitor has not
+// It only loads on desktop screens (where it sits beside the copy) with WebGL, when the visitor has not
 // asked for reduced motion or reduced data. Everyone else keeps the
 // lightweight CSS composition below, which is also what pre-rendering emits.
 export function HeroStage() {
@@ -27,7 +27,7 @@ export function HeroStage() {
       navigator as Navigator & { connection?: { saveData?: boolean } }
     ).connection;
     if (connection?.saveData) return;
-    if (!window.matchMedia("(min-width: 768px)").matches) return;
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
     if (!supportsWebGL()) return;
     let cancelled = false;
     const load = () =>
@@ -93,12 +93,6 @@ export function HeroStage() {
         <div className="hero-canvas">
           <Scene onReady={() => setReady(true)} />
         </div>
-      )}
-      {Scene && (
-        <p className="hero-hint">
-          <span>Drag a module</span>
-          <span>Click the core</span>
-        </p>
       )}
     </div>
   );

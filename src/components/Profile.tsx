@@ -1,8 +1,4 @@
-import {
-  ArrowUpRight,
-  GraduationCap,
-  MapPin,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { aboutProfile, profile } from "../data/portfolio";
 import { experienceForDisplay as experience } from "../data/experiencePresentation";
 import { recognitionItems } from "../data/recognition";
@@ -21,8 +17,7 @@ export function Experience() {
       tabIndex={-1}
       aria-label="Experience & Impact"
     >
-      <div className="section-intro" data-reveal>
-        <p className="eyebrow">Career</p>
+      <div className="section-intro">
         <h2 className="section-title">Experience &amp; Impact</h2>
         <p className="section-lede">
           Production roles across full-stack delivery, backend APIs and
@@ -37,11 +32,7 @@ export function Experience() {
           {experience.map((job, index) => (
             <li className="timeline-item" key={job.company}>
               <span className="timeline-node" aria-hidden="true" />
-              <article
-                className="experience-card"
-                id={`experience-${index}`}
-                data-reveal
-              >
+              <article className="experience-card" id={`experience-${index}`}>
                 <div className="experience-meta">
                   <span className="eyebrow">{job.company}</span>
                   <p className="experience-period">{job.period}</p>
@@ -134,13 +125,6 @@ export function Experience() {
 }
 
 // Technologies from the summary beside the portrait, drifting in depth.
-const aboutFloaters = [
-  { label: "React", brand: "react", depth: 0.9 },
-  { label: "Python", brand: "python", depth: -0.7 },
-  { label: "LangGraph", brand: "langgraph", depth: 1.2 },
-  { label: "FastAPI", brand: "fastapi", depth: -1 },
-  { label: "Next.js", brand: "nextdotjs", depth: 0.6 },
-];
 
 export function About() {
   return (
@@ -152,28 +136,8 @@ export function About() {
       aria-label="About & Recognition"
     >
       <div className="profile-brief">
-        <figure className="about-portrait" data-reveal>
-          <div className="about-floaters" aria-hidden="true">
-            {aboutFloaters.map((item, index) => (
-              <span
-                key={item.label}
-                className="about-floater depth-layer"
-                data-depth={item.depth}
-                style={{ ["--f" as string]: index }}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  width={16}
-                  height={16}
-                  focusable="false"
-                >
-                  <use href={`/stack/technology-logos.svg#${item.brand}`} />
-                </svg>
-                {item.label}
-              </span>
-            ))}
-          </div>
-          <div className="about-portrait-frame" data-tilt="5">
+        <figure className="about-portrait">
+          <div className="about-portrait-frame">
             <img
               className="profile-photo"
               src="/portrait/harsh-studio.jpg"
@@ -183,19 +147,8 @@ export function About() {
               alt="Harsh Gavand"
             />
           </div>
-          <figcaption>
-            <span className="about-badge">
-              <GraduationCap size={15} aria-hidden="true" />
-              {aboutProfile.education.degree}
-            </span>
-            <span className="about-badge">
-              <MapPin size={15} aria-hidden="true" />
-              Mumbai · Remote worldwide
-            </span>
-          </figcaption>
         </figure>
-        <div className="about-summary" data-reveal>
-          <span className="eyebrow">About me</span>
+        <div className="about-summary">
           <h2 className="section-title">Curious about the whole system.</h2>
           <p>{aboutProfile.summary}</p>
           <div className="education-card">
@@ -216,10 +169,8 @@ export function About() {
         id="hackathon-recognition"
         aria-labelledby="recognition-title"
       >
-        <h3 id="recognition-title" data-reveal>
-          Hackathons &amp; recognition
-        </h3>
-        <div className="recognition-grid" data-reveal-group>
+        <h3 id="recognition-title">Hackathons &amp; recognition</h3>
+        <div className="recognition-grid">
           {recognitionItems.map((item) => (
             <article key={item.title}>
               <strong>{item.badge}</strong>
@@ -265,8 +216,7 @@ export function Skills() {
       data-chapter="skills"
       aria-label="Skills"
     >
-      <div className="section-intro" data-reveal>
-        <p className="eyebrow">Capabilities</p>
+      <div className="section-intro">
         <h2 className="section-title">Architecture &amp; Skills</h2>
         <p className="section-lede">
           How the AI systems are wired, and the stack used to build and ship
@@ -281,9 +231,8 @@ export function Skills() {
         </summary>
         <HeroStack />
       </details>
-      <aside className="ai-workspace-teaser" data-reveal>
+      <aside className="ai-workspace-teaser">
         <div>
-          <span className="eyebrow">Interactive</span>
           <h3>Try the AI workspace</h3>
           <p>
             Explore the code, compare a role, or inspect structured ticket

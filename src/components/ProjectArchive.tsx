@@ -99,7 +99,7 @@ export function ProjectArchive() {
               <Tags items={project.technologies} />
               {workPath(project.slug) && (
                 <a className="text-link" href={workPath(project.slug)!}>
-                  Focused case study ↗
+                  Focused case study
                 </a>
               )}
               <details>

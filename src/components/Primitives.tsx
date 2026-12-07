@@ -68,7 +68,7 @@ export function ActionLink({
       rel={external ? "noopener noreferrer" : undefined}
     >
       {children}
-      <ArrowUpRight size={16} aria-hidden="true" />
+      {external && <ArrowUpRight size={16} aria-hidden="true" />}
     </a>
   );
 }

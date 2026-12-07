@@ -2,12 +2,12 @@ import { displayProject } from "../src/data/informaPresentation.ts";
 import assert from "node:assert/strict";
 import {
   archiveProjects as projects,
+  projects as allProjects,
   experience,
   profile,
 } from "../src/data/portfolio.ts";
-import { featuredStudies } from "../src/data/workPresentation.ts";
-import { privateProjects } from "../src/data/privateProjects.ts";
-import { chapters, curatedArchive } from "../src/data/recruiter.ts";
+import { featuredProjects } from "../src/data/featuredProjects.ts";
+import { chapters } from "../src/data/recruiter.ts";
 
 export function siteOrigin(value) {
   const url = new URL(value);
@@ -95,26 +95,24 @@ export function assertHomepage(html, origin = profile.site) {
     !html.includes("data-chapter-number="),
     "Decorative chapter numbers must stay removed",
   );
-  // Projects are presented only in the featured reel (no separate cards).
+  // Selected work shows the six repositories pinned on GitHub; every other
+  // project is in the catalog at /archive/.
   assert.equal((html.match(/class="flagship-card/g) || []).length, 0);
-  // The curated repositories now live in the featured reel instead of a
-  // separate archive table.
-  const additional = curatedArchive.filter(
-    (entry) =>
-      !featuredStudies.some((study) => study.projectId === entry.projectId),
-  );
   assert.ok(!html.includes('id="all-projects"'), "Archive table removed");
   assert.equal((html.match(/<tr>/g) || []).length, 0);
-  const reel = html.match(/<ol class="reel-track"[\s\S]*?<\/ol>/)?.[0] || "";
+  const grid = html.match(/<ol class="featured-grid"[\s\S]*?<\/ol>/)?.[0] || "";
   assert.equal(
-    (reel.match(/class="reel-card"/g) || []).length,
-    featuredStudies.length + additional.length + privateProjects.length,
-    "Every featured, private and curated project appears in the reel",
+    (grid.match(/class="featured-card"/g) || []).length,
+    featuredProjects.length,
+    "Selected work shows exactly the pinned projects",
   );
-  for (const entry of additional) {
-    const project = projects.find((item) => item.id === entry.projectId);
-    assert.ok(reel.includes(`href="${project.githubUrl}"`), project.slug);
+  for (const item of featuredProjects) {
+    const project = allProjects.find((entry) => entry.slug === item.slug);
+    assert.ok(project, item.slug);
+    assert.ok(grid.includes(`id="${item.slug}"`), item.slug);
+    assert.ok(grid.includes(`href="${project.githubUrl}"`), item.slug);
   }
+  assert.ok(html.includes('href="/archive/"'), "Missing catalog link");
   assert.ok(
     !html.includes('class="additional-work"'),
     "The removed Also built strip must stay absent",

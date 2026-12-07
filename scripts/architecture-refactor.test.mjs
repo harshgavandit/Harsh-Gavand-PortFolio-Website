@@ -108,7 +108,10 @@ test("hero and contact have the requested positioning with direct recruiter acti
     new URL("../src/components/Hero.tsx", import.meta.url),
     "utf8",
   );
-  assert.match(hero, /Building Reliable Full-Stack Applications,/);
+  assert.match(
+    hero,
+    /Building Reliable (?:<span[^>]*>)?Full-Stack(?:<\/span>)?(?:\{" "\})?\s*Applications,/,
+  );
   assert.match(hero, /Backend APIs &amp; Production AI Workflows\./);
   const contact = readFileSync(
     new URL("../src/components/Contact.tsx", import.meta.url),

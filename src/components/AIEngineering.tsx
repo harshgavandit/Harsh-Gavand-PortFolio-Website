@@ -142,10 +142,9 @@ export function AIEngineering() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   return (
-    <div className="ai-engineering" id="ai-engineering" data-reveal>
+    <div className="ai-engineering" id="ai-engineering">
       <div className="ai-engineering-head">
         <div>
-          <span className="eyebrow">AI engineering</span>
           <h3>LLM systems, wired like production software.</h3>
         </div>
         <ul className="ai-foundations" aria-label="Shared foundations">

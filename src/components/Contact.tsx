@@ -4,10 +4,6 @@ import { ArrowUp, ArrowUpRight, Check, Copy } from "lucide-react";
 import { profile } from "../data/portfolio";
 import { availability } from "../data/availability";
 import { ActionLink, ChapterHeading } from "./Primitives";
-import { LazyScene } from "../three/LazyScene";
-
-const loadGlobe = () =>
-  import("../three/RemoteGlobe").then((module) => module.RemoteGlobe);
 
 export function Contact() {
   const [notice, setNotice] = useState("");
@@ -26,21 +22,10 @@ export function Contact() {
       tabIndex={-1}
       aria-labelledby="contact-title"
     >
-      <div className="contact-aurora" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
-      <LazyScene className="contact-globe" load={loadGlobe} />
-      <div className="section-container contact-direct" data-reveal>
-        <p className="eyebrow">Let’s build something reliable</p>
+      <div className="section-container contact-direct">
         <ChapterHeading id="contact" title={availability.contactHeadline} />
         <p className="body-copy">{availability.collaboration}</p>
-        <a
-          className="contact-email"
-          href={`mailto:${profile.email}`}
-          data-magnetic
-        >
+        <a className="contact-email" href={`mailto:${profile.email}`}>
           {profile.email}
           <ArrowUpRight size={22} aria-hidden="true" />
         </a>

@@ -188,7 +188,6 @@ export function Navigation() {
           id="mobile-navigation"
           ref={menuRef}
           hidden={!open}
-          data-lenis-prevent
         >
           <nav aria-label="Mobile navigation">
             {chapters.map((chapter) => (

@@ -1,27 +1,10 @@
-import { ArrowRight } from "lucide-react";
-import { archiveProjects, type Project } from "../data/portfolio";
-import { privateProjects } from "../data/privateProjects";
+import { archiveProjects, projects, type Project } from "../data/portfolio";
 import { Tags } from "./Primitives";
-import { ProjectReel } from "./ProjectReel";
-import {
-  primaryFeaturedStudies,
-  secondaryFeaturedStudies,
-} from "../data/workPresentation";
 import { caseEvidence } from "../data/caseEvidence";
-import { informaProjectId } from "../data/informaPresentation";
-
-const informaStudy = secondaryFeaturedStudies.find(
-  (study) => study.projectId === informaProjectId,
-)!;
-// Reel order: flagship public work first, then the remaining deployments.
-const reelStudies = [
-  primaryFeaturedStudies[0],
-  informaStudy,
-  ...primaryFeaturedStudies.slice(1),
-  ...secondaryFeaturedStudies.filter(
-    (study) => study.projectId !== informaProjectId,
-  ),
-];
+import { displayProject } from "../data/informaPresentation";
+import { featuredProjects } from "../data/featuredProjects";
+import { projectImage } from "../data/projectCaptures";
+import { workPath } from "../lib/projectNavigation";
 
 // Used by the project catalog (/archive) for each repository's notes.
 export function ProjectNotes({ project }: { project: Project }) {
@@ -50,7 +33,7 @@ export function ProjectNotes({ project }: { project: Project }) {
         {evidence && (
           <>
             <a className="text-link" href={`/work/${project.slug}/`}>
-              Project details ↗
+              Project details
             </a>
           </>
         )}
@@ -62,6 +45,61 @@ export function ProjectNotes({ project }: { project: Project }) {
     </div>
   );
 }
+function FeaturedCard({ item }: { item: (typeof featuredProjects)[number] }) {
+  const project = displayProject(
+    projects.find((entry) => entry.slug === item.slug)!,
+  );
+  const image = item.image || projectImage(project.slug);
+  const caseStudy = workPath(project.slug);
+  const primaryHref = caseStudy || project.demoUrl || project.githubUrl;
+  return (
+    <li className="featured-card" id={project.slug}>
+      <article aria-labelledby={`${project.slug}-title`}>
+        {image && (
+          <a className="featured-media" href={primaryHref} tabIndex={-1}>
+            <img
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        )}
+        <div className="featured-body">
+          <h3 id={`${project.slug}-title`}>
+            <a href={primaryHref}>{item.title}</a>
+          </h3>
+          <p className="featured-summary">{item.summary}</p>
+          <p className="featured-stack">{item.stack.join(", ")}</p>
+          <p className="featured-links">
+            {caseStudy && <a href={caseStudy}>Case study</a>}
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live site
+              </a>
+            )}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Source code
+              </a>
+            )}
+          </p>
+        </div>
+      </article>
+    </li>
+  );
+}
+
 export function FeaturedWork() {
   return (
     <section
@@ -69,23 +107,24 @@ export function FeaturedWork() {
       data-chapter="projects"
       className="section section-container"
       tabIndex={-1}
-      aria-label="Selected work"
+      aria-labelledby="projects-title"
     >
-      <div className="section-intro" data-reveal>
-        <p className="eyebrow">Selected work</p>
-        <h2 className="section-title">
-          Products I designed, built &amp; shipped
+      <div className="section-intro">
+        <h2 className="section-title" id="projects-title">
+          Selected work
         </h2>
         <p className="section-lede">
-          Deployed full-stack products, AI systems and engineering repositories.
-          Each card shows the real application or stack, with links to the live
-          site, source code and a detailed case study.
+          Six projects I designed, built and shipped, each with the live site,
+          source code and, where available, a detailed case study.
         </p>
       </div>
-      <ProjectReel studies={reelStudies} privateWork={privateProjects} />
-      <a className="reel-catalog-link" href="/archive/">
-        Browse the complete catalog of {archiveProjects.length} repositories{" "}
-        <ArrowRight size={16} aria-hidden="true" />
+      <ol className="featured-grid">
+        {featuredProjects.map((item) => (
+          <FeaturedCard item={item} key={item.slug} />
+        ))}
+      </ol>
+      <a className="featured-catalog-link" href="/archive/">
+        See all {archiveProjects.length} projects
       </a>
     </section>
   );

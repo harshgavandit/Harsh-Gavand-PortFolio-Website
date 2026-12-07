@@ -17,6 +17,7 @@ import {
   archiveProjects,
 } from "../src/data/portfolio.ts";
 import { privateProjects } from "../src/data/privateProjects.ts";
+import { featuredProjects } from "../src/data/featuredProjects.ts";
 import { featuredStudies, workStudies } from "../src/data/workPresentation.ts";
 import { deploymentShowcase } from "../src/data/deploymentShowcase.ts";
 import {
@@ -41,7 +42,10 @@ import { resumeStackGroups, resumeStackCount } from "../src/data/heroStack.ts";
 let server;
 let origin;
 let html;
-// Projects are presented as cards in the featured reel (<li id="slug">).
+// Selected work shows the six pinned projects as cards (<li id="slug">);
+// every other project is reached through /archive/ and its case study.
+const isFeatured = (slug) =>
+  featuredProjects.some((item) => item.slug === slug);
 const reelCard = (slug) =>
   html.match(
     new RegExp(`<li[^>]*\\bid="${slug}"[^>]*>([\\s\\S]*?)<\\/li>`),
@@ -141,27 +145,50 @@ test("AI workspace directly loads as complete HTML with accessible tools, correc
   assert.match(await (await fetch(origin + "/sitemap.xml")).text(), /\/ai\//);
 });
 
-test("selected work leads with evidence and links to focused case studies", () => {
+test("selected work shows the six pinned projects and links everything else through the catalog", async () => {
   assert.equal((html.match(/class="flagship-card/g) || []).length, 0);
+  assert.doesNotMatch(
+    html,
+    /class="reel-track"|class="additional-work"|Also built/,
+  );
+  const grid = html.match(/<ol class="featured-grid"[\s\S]*?<\/ol>/)?.[0];
+  assert.ok(grid, "Missing selected work grid");
+  assert.deepEqual(
+    [...grid.matchAll(/<li class="featured-card" id="([^"]+)"/g)].map(
+      (match) => match[1],
+    ),
+    featuredProjects.map((item) => item.slug),
+    "Selected work follows the GitHub pinned order",
+  );
+  for (const item of featuredProjects) {
+    const project = displayProject(
+      projects.find((entry) => entry.slug === item.slug),
+    );
+    const card = reelCard(item.slug);
+    assert.ok(card, item.slug);
+    assert.ok(card.includes(`href="${project.githubUrl}"`), item.slug);
+    if (project.demoUrl) assert.ok(card.includes(`href="${project.demoUrl}"`));
+    assert.match(card, /<img [^>]*alt="[^"]+"/, item.slug + " capture");
+    if (workStudies.some((study) => study.projectId === project.id))
+      assert.ok(card.includes(`href="/work/${project.slug}/"`), item.slug);
+  }
+  assert.match(
+    html,
+    /href="\/archive\/"[^>]*>See all (?:<!-- -->)?\d+(?:<!-- -->)? projects/,
+  );
+  // Case studies that are not pinned stay reachable from the catalog.
   for (const study of featuredStudies) {
     const project = projects.find((item) => item.id === study.projectId);
-    const card = reelCard(project.slug);
-    assert.ok(card, project.slug);
-    assert.match(card, /Case study/);
-    assert.ok(card.includes(`href="/work/${project.slug}/"`), project.slug);
-    assert.ok(card.includes(`href="${project.githubUrl}"`), project.slug);
-    assert.doesNotMatch(
-      card,
-      /System Impact &amp; Guarantees|Interface reconstruction/,
-    );
+    if (isFeatured(project.slug)) continue;
+    assert.ok(!reelCard(project.slug), project.slug + " not on the homepage");
+    assert.ok(archive.includes(`href="/work/${project.slug}/"`), project.slug);
+    const page = await workPageHtml(project.slug);
+    assert.ok(page.includes(`href="${project.githubUrl}"`), project.slug);
   }
-  assert.match(html, /id="banking-agent-harness"/);
-  assert.doesNotMatch(html, /class="additional-work"|Also built/);
   for (const project of communityProjects) {
     const card = reelCard(project.slug);
     assert.ok(card, "Community project must be visible on the homepage");
     assert.ok(card.includes(`href="${project.demoUrl}"`));
-    assert.ok(card.includes(`href="${project.githubUrl}"`));
     assert.ok(
       card.includes('src="/evidence/agri-samaj-homepage-2026-10-22.png"'),
     );
@@ -175,14 +202,9 @@ test("selected work leads with evidence and links to focused case studies", () =
 test("Informa AI is featured in Selected Work with a live link and plain AI explanation", async () => {
   const card = reelCard("news-automation");
   assert.ok(card, "Informa AI must be visible in the featured reel");
-  assert.match(card, />Informa AI<\/h4>/);
+  assert.match(card, />Informa AI<\/a><\/h3>/);
   assert.match(card, /href="https:\/\/getinformdaily\.com\/?"/);
   assert.doesNotMatch(card, /owner-only|ADMIN_TOKEN|AI Brief —/);
-  const reel = html.match(/<ol class="reel-track"[\s\S]*?<\/ol>/)[0];
-  assert.ok(
-    reel.indexOf('id="news-automation"') < reel.indexOf('id="ugc-platform"'),
-    "Informa AI leads the reel right after the community platform",
-  );
 
   const [page, screenshot] = await Promise.all([
     fetch(origin + "/work/news-automation/").then((response) =>
@@ -220,7 +242,6 @@ test("verified deployments have unique main cards, real capture assets, complete
     new Set(featuredStudies.map((study) => study.projectId)).size,
     featuredStudies.length,
   );
-  const curated = html.match(/<ol class="reel-track"[\s\S]*?<\/ol>/)?.[0];
   for (const item of deploymentShowcase) {
     const project = displayProject(
       projects.find((project) => project.id === item.projectId),
@@ -230,7 +251,11 @@ test("verified deployments have unique main cards, real capture assets, complete
         .length,
       1,
     );
-    const card = reelCard(project.slug);
+    // Pinned projects show their capture on the homepage card; the rest on
+    // their case study, reached from the catalog.
+    const card = isFeatured(project.slug)
+      ? reelCard(project.slug)
+      : await workPageHtml(project.slug);
     assert.ok(card, project.slug);
     const capturePath =
       project.slug === informaSlug
@@ -243,10 +268,6 @@ test("verified deployments have unique main cards, real capture assets, complete
     const page = await workPageHtml(project.slug);
     for (const text of [project.role, ...project.features])
       assert.ok(page.includes(escapeHTML(text)), text);
-    assert.ok(
-      !curated?.includes(`/archive/#${project.slug}`),
-      "Featured projects must not be repeated as repository cards",
-    );
     const itemReport = item.reviewPath
       ? JSON.parse(
           await readFile(
@@ -295,14 +316,13 @@ test("hosted support and healthcare cards expose engineering work and working pr
   );
   assert.equal(report.publicApiChecks.length, 7);
   assert.ok(report.publicApiChecks.every((check) => check.passed === true));
-  const reel = html.match(/<ol class="reel-track"[\s\S]*?<\/ol>/)?.[0];
   for (const entry of curatedArchive.filter(
     (item) =>
       !featuredStudies.some((study) => study.projectId === item.projectId),
   ))
     assert.ok(
-      reel?.includes(
-        `/archive/#${projects.find((project) => project.id === entry.projectId).slug}`,
+      archive.includes(
+        `id="${projects.find((project) => project.id === entry.projectId).slug}"`,
       ),
       "The eight distinct curated repositories must remain discoverable",
     );
@@ -322,10 +342,6 @@ test("hosted support and healthcare cards expose engineering work and working pr
   assert.match(support, /human-review queue/);
   assert.doesNotMatch(healthcare + support, /class="project-boundary"/);
   assert.match(support, /harsh-multi-agent-customer-support\.streamlit\.app/);
-  assert.match(
-    reelCard("multi-agent-customer-support"),
-    /harsh-multi-agent-customer-support\.streamlit\.app/,
-  );
   assert.match(
     await readFile(new URL("../dist/ai/index.html", import.meta.url), "utf8"),
     /Portfolio triage source/,
@@ -436,29 +452,12 @@ test("private internal project exposes the approved summary, features and stack 
   )?.[1];
   assert.ok(projectSection);
   for (const project of privateProjects) {
-    const projectPosition = projectSection.indexOf(`id="${project.slug}"`);
-    const firstPublicProject = projects.find(
-      (item) => item.id === featuredStudies[0].projectId,
-    );
-    const firstPublicPosition = projectSection.indexOf(
-      `id="${firstPublicProject.slug}"`,
-    );
+    // Selected work is limited to the pinned public repositories; private
+    // work is described with the Globetrek experience entry.
     assert.ok(
-      projectPosition >= 0,
-      "Private project belongs in the Projects section",
+      !projectSection.includes(`id="${project.slug}"`),
+      "Private project is not part of Selected work",
     );
-    assert.ok(
-      projectPosition > firstPublicPosition,
-      "Private internal work remains after the primary public case studies",
-    );
-    // The reel card links to the full write-up kept with the Globetrek role.
-    const reelLinks = [
-      ...reelCard(project.slug).matchAll(/<a[^>]*href="([^"]+)"/g),
-    ].map((match) => match[1]);
-    assert.deepEqual(reelLinks, [
-      ...(project.preview ? [project.preview.src] : []),
-      `#${project.slug}-details`,
-    ]);
     const card = html.match(
       new RegExp(
         `<details[^>]*id="${project.slug}-details"[^>]*>([\\s\\S]*?)<\\/details>`,
@@ -641,7 +640,11 @@ test("all portfolio routes use professional engineering copy, including accessib
     const project = displayProject(
       projects.find((item) => item.id === study.projectId),
     );
-    assert.ok(reelCard(project.slug), project.slug);
+    assert.ok(
+      reelCard(project.slug) ||
+        archive.includes(`href="/work/${project.slug}/"`),
+      project.slug,
+    );
     const page = pages.find(([name]) => name === project.slug)?.[1];
     assert.ok(page, project.slug + " case study");
     assert.doesNotMatch(page, /class="project-boundary"/);
@@ -951,7 +954,7 @@ test("project fragments stay semantic and remote-only availability is consistent
       archiveProjects.some((item) => item.id === project.id),
     );
   }
-  assert.match(html, /Remote Only/);
+  assert.match(html, /Remote only/);
   assert.doesNotMatch(html, /relocat/i);
 });
 
@@ -1036,10 +1039,10 @@ test("primary card ordering, expandable projects, unified recognition, and direc
   );
   const projectSection = main.split('id="projects"')[1].split("</section>")[0];
   assert.ok(
-    projectSection.indexOf('id="agri-samaj-community-platform"') <
-      projectSection.indexOf('id="ugc-platform"'),
+    projectSection.indexOf(`id="${featuredProjects[0].slug}"`) <
+      projectSection.indexOf(`id="${featuredProjects.at(-1).slug}"`),
   );
-  assert.match(projectSection, /<ol class="reel-track"/);
+  assert.match(projectSection, /<ol class="featured-grid"/);
   assert.doesNotMatch(projectSection, /more-deployed-work|flagship-card/);
   assert.equal((main.match(/Supervity Autopilot Hackathon/g) || []).length, 1);
   assert.doesNotMatch(main, /Hackathons &amp; Engineering Sprints/);

@@ -13,8 +13,6 @@ import { Contact, Footer } from "./components/Contact";
 import { AssistantEntry } from "./components/AssistantEntry";
 import { DemoWarmup } from "./components/DemoWarmup";
 import { MotionProvider } from "./motion/MotionProvider";
-import { MotionRuntime } from "./motion/MotionRuntime";
-import { AmbientField } from "./motion/AmbientField";
 const Telemetry = lazy(() => import("./components/Telemetry"));
 const LazyWork = lazy(() =>
   import("./components/WorkDetail").then((module) => ({
@@ -145,8 +143,6 @@ export default function Portfolio({
   return (
     <MotionPreferencesProvider>
       <MotionProvider>
-        <MotionRuntime />
-        <AmbientField />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

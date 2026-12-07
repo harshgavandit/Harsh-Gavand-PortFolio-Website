@@ -1,35 +1,7 @@
-import { Fragment } from "react";
-import { ArrowDown } from "lucide-react";
 import { ActionLink } from "./Primitives";
 import { HeroStage } from "./hero/HeroStage";
 import { profile } from "../data/portfolio";
 import { availability } from "../data/availability";
-
-// Words rise in sequence through CSS alone, so the pre-rendered heading is the
-// largest paint without waiting for JavaScript (see .hero-word in theme.css).
-function SplitWords({ text, offset = 0 }: { text: string; offset?: number }) {
-  return (
-    <>
-      {text.split(" ").map((word, index) => (
-        <Fragment key={`${word}-${index}`}>
-          <span className="hero-word-mask">
-            <span
-              className="hero-word"
-              style={{ ["--i" as string]: offset + index }}
-            >
-              {word}
-            </span>
-          </span>{" "}
-        </Fragment>
-      ))}
-    </>
-  );
-}
-
-const heroSignals = [
-  { value: "2+ years", label: "Hands-on engineering experience" },
-  { value: "15+", label: "Live, deployed projects" },
-];
 
 export function Hero() {
   return (
@@ -42,19 +14,11 @@ export function Hero() {
       <HeroStage />
       <div className="hero-layout section-container">
         <div className="hero-copy">
-          <p className="hero-kicker">
-            <span className="status-dot" aria-hidden="true" />
-            Harsh Gavand · Full-Stack &amp; AI Engineer
-          </p>
           <h1 id="hero-title" data-chapter="hero">
-            <SplitWords text="Building Reliable Full-Stack Applications," />
+            Building Reliable <span className="nowrap">Full-Stack</span>{" "}
+            Applications,
             <br />
-            <span className="hero-accent">
-              <SplitWords
-                text="Backend APIs &amp; Production AI Workflows."
-                offset={5}
-              />
-            </span>
+            Backend APIs &amp; Production AI Workflows.
           </h1>
           <p className="hero-tenure">
             <span>
@@ -80,19 +44,7 @@ export function Hero() {
             <span>{availability.hero}</span>
           </p>
         </div>
-        <dl className="hero-signals" aria-label="At a glance">
-          {heroSignals.map((signal) => (
-            <div className="hero-signal" key={signal.label}>
-              <dt>{signal.label}</dt>
-              <dd>{signal.value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
-      <a className="hero-scroll-cue" href="#experience">
-        <span>Scroll to explore</span>
-        <ArrowDown size={16} aria-hidden="true" />
-      </a>
     </section>
   );
 }
