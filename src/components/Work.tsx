@@ -128,7 +128,7 @@ export function FeaturedWork() {
         aria-labelledby="ai-video-title"
       >
         <div>
-          <h3 id="ai-video-title">AI video work · AIVideosByHarsh</h3>
+          <h3 id="ai-video-title">Generative AI</h3>
           <p className="featured-summary">
             AI-generated and AI-assisted short videos in Hindi and Hinglish,
             including animated stories, explainers, and comedy.
