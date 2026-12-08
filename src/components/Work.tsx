@@ -1,5 +1,5 @@
 import { archiveProjects, projects, type Project } from "../data/portfolio";
-import { Tags } from "./Primitives";
+import { ActionLink, Tags } from "./Primitives";
 import { caseEvidence } from "../data/caseEvidence";
 import { displayProject } from "../data/informaPresentation";
 import { featuredProjects } from "../data/featuredProjects";
@@ -122,6 +122,30 @@ export function FeaturedWork() {
       <a className="featured-catalog-link" href="/archive/">
         See all {archiveProjects.length} projects
       </a>
+      <section
+        className="featured-creator"
+        id="ai-video"
+        aria-labelledby="ai-video-title"
+      >
+        <div>
+          <h3 id="ai-video-title">AI video work · AIVideosByHarsh</h3>
+          <p className="featured-summary">
+            AI-generated and AI-assisted short videos in Hindi and Hinglish,
+            including animated stories, explainers, and comedy.
+          </p>
+        </div>
+        <div className="actions">
+          <ActionLink href="https://www.youtube.com/@AIVideosByHarsh" external>
+            YouTube
+          </ActionLink>
+          <ActionLink
+            href="https://www.instagram.com/ai_to_video_editor_harsh/"
+            external
+          >
+            Instagram
+          </ActionLink>
+        </div>
+      </section>
     </section>
   );
 }
