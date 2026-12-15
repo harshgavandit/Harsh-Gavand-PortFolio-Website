@@ -11,6 +11,7 @@ import "./ai-workspace.css";
 import "./audit-polish.css";
 import "./notes.css";
 import "./theme.css";
+import "./agentic-build.css";
 
 const root = document.getElementById("root")!;
 const prerendered = root.dataset.prerendered === "true";
@@ -24,3 +25,10 @@ const app = (
 );
 if (prerendered) ReactDOM.hydrateRoot(root, app);
 else ReactDOM.createRoot(root).render(app);
+
+// The agentic build intro plays on the home page; its code loads separately, after the page.
+if (location.pathname === "/") {
+  void import("./lib/agenticBuild").then(({ startAgenticBuild }) =>
+    startAgenticBuild(),
+  );
+}
